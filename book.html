@@ -6,7 +6,13 @@
 <title>Book a free strategy call — Swellbridge Digital</title>
 <meta name="description" content="Book a free 20-minute strategy call with Emmanuel Uzoma Anofienem of Swellbridge Digital about selling your estate faster.">
 <meta name="theme-color" content="#0A1F44">
-<link rel="stylesheet" href="css/main.css?v=5">
+<!-- sb-head -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','26786909137584547');fbq('track','PageView');</script>
+<!-- /sb-head -->
+<link rel="stylesheet" href="css/main.css?v=6">
 <link rel="canonical" href="https://swellbridgedigital.com/book">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Swellbridge Digital">
@@ -40,6 +46,7 @@
 .book-card .cta-note { display: block; text-align: center; margin-top: 0.9rem; }
 .trap { position: absolute; left: -9999px; }
 .book-next h2 { margin: 0 0 1.4rem; font-size: clamp(1.9rem, 4vw, 2.6rem); }
+.cal-calendly { height: 700px; overflow: hidden; }
 .cal-frame { width: 100%; height: 640px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
 .book-wa { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
 .book-wa p { margin-bottom: 1rem; color: var(--ink-soft); }
@@ -192,12 +199,12 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=5"></script>
+<script src="js/main.js?v=6"></script>
 <script>
 // Paste Emmanuel's Google Calendar booking page link here when he sends it.
 // Either the embed link (calendar.google.com/calendar/appointments/schedules/...)
 // or the short share link (calendar.app.google/...). Leave empty to go straight to WhatsApp.
-const CALENDAR = '';
+const CALENDAR = 'https://calendly.com/swellbridge-emmanuel-uzoma/30min';
 
 (function () {
   const f = document.getElementById('bookForm');
@@ -231,12 +238,33 @@ const CALENDAR = '';
       clearTimeout(t);
     } catch (x) { /* never lose the lead: carry on to the next step */ }
 
+    if (window.fbq) fbq('track', 'Lead', { content_name: 'Strategy call form' });
     const wa = waLink(d);
     $('waBtn').href = wa;
     $('nextName').textContent = (d.name || '').trim().split(' ')[0] || 'thank you';
     f.hidden = true; $('bookNext').hidden = false; $('s2tag').classList.add('on');
 
-    if (CALENDAR && CALENDAR.indexOf('/appointments/schedules/') > -1) {
+    if (CALENDAR && CALENDAR.indexOf('calendly.com/') > -1) {
+      $('calSlot').innerHTML = '<div class="cal-frame cal-calendly" id="calendly"></div>';
+      const go = function () {
+        Calendly.initInlineWidget({
+          url: CALENDAR + '?hide_gdpr_banner=1&hide_event_type_details=1',
+          parentElement: $('calendly'),
+          prefill: { name: (d.name || '').trim(), customAnswers: { a1: (d.whatsapp || '').trim() } }
+        });
+      };
+      if (window.Calendly) go(); else {
+        const sc = document.createElement('script'); sc.src = 'https://assets.calendly.com/assets/external/widget.js'; sc.async = true; sc.onload = go;
+        sc.onerror = function () { $('calSlot').innerHTML = ''; $('waLine').textContent = 'The calendar did not load. Send us your details on WhatsApp and Emmanuel will reply with a time.'; };
+        document.head.appendChild(sc);
+      }
+      window.addEventListener('message', function (ev) {
+        if (ev.origin.indexOf('calendly.com') === -1 || !ev.data || ev.data.event !== 'calendly.event_scheduled') return;
+        if (window.fbq) fbq('track', 'Schedule');
+        $('nextTitle').innerHTML = 'You&rsquo;re booked. <em>Check your email for the details.</em>';
+        $('waLine').textContent = 'Want to send Emmanuel anything before the call? Message him on WhatsApp.';
+      });
+    } else if (CALENDAR && CALENDAR.indexOf('/appointments/schedules/') > -1) {
       const src = CALENDAR + (CALENDAR.indexOf('?') > -1 ? '&' : '?') + 'gv=true';
       $('calSlot').innerHTML = '<iframe class="cal-frame" title="Pick a time for your strategy call" src="' + src + '"></iframe>';
     } else if (CALENDAR) {
