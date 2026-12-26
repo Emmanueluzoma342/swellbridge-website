@@ -259,7 +259,8 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();if($('website2').v
  const realtor=role.startsWith('Realtor'),small=stock.startsWith('Under'),fit=realtor?'realtor':small?'not yet':stock.startsWith('₦100')?'review':'good fit';
  $('fit').value=fit;let saved=false;
  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData($('f'))).toString()});saved=r.ok}catch(x){}
- if(saved&&(fit==='good fit'||fit==='review')){counted=true;let old=false;try{old=!!localStorage.sbLead;localStorage.sbLead=1}catch(x){}if(!old)track('track','Lead',{},{eventID:'lead-'+Date.now()})}
+ const d=ph.replace(/\D/g,''),realPh=/^(0|234|2340)[789][01]\d{8}$/.test(d)||(/^(\+|00)/.test(ph)&&!/^(00)?234/.test(d)&&d.length>=10&&d.length<=15);
+ if(saved&&fit==='good fit'&&realPh){counted=true;let old=false;try{old=!!localStorage.sbLead;localStorage.sbLead=1}catch(x){}if(!old)track('track','Lead',{},{eventID:'lead-'+Date.now()})}
  const T={'good fit':['You look like a good fit, '+nm+'.','One last step. Tap below to send me your answers on WhatsApp, and I\'ll reply with a time for our call.'],
   review:['Thank you, '+nm+'. Let me look at this one with you.','Your estate is smaller than the ones I built this for, but it may still work. Send me your answers on WhatsApp, and we can talk about it.'],
   'not yet':['Thank you, '+nm+'. I don\'t think this is right for you yet.','With less than ₦100 million left to sell, this setup is too big a cost. I would rather say so than take your money.'],
