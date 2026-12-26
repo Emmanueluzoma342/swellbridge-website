@@ -390,6 +390,7 @@ p.large { font-size: 1.125rem; }
 
 /* ===== Sections ===== */
 section { position: relative; }
+section[id] { scroll-margin-top: 72px; }
 .section-pad { padding: clamp(4.5rem, 10vw, 8rem) 0; }
 .section-pad-sm { padding: clamp(3rem, 6vw, 5rem) 0; }
 .section-dark {

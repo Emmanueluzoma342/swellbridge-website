@@ -140,8 +140,8 @@
 .exhibit.wide { grid-template-columns: 1fr; gap: 2.4rem; }
 .ex-wide-text { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: end; }
 .ex-wide-text .ex-what { margin-bottom: 0; }
-.ex-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.ex-scroll img { min-width: 760px; }
+.ex-scroll { overflow: hidden; }
+@media (max-width: 760px) { .ex-scroll img { min-width: 0; } }
 .ex-strip {
   border-top: 1px solid var(--line); padding: 2.4rem 0 0;
   display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap;
@@ -239,6 +239,8 @@
   .h-hero-ctas { gap: 1.25rem; }
   .h-hero-ctas .btn { width: 100%; }
   .h-stall-copy p:first-child::first-letter { font-size: 3rem; }
+  .portrait-frame { aspect-ratio: 1 / 1; }
+  .plot { max-width: 320px; }
 }
 </style>
 
@@ -571,7 +573,10 @@
         </div>
       </div>
       <figure class="ex-media ex-scroll">
-        <img src="assets/proof/dev-campaigns-results-crop.jpg" alt="Meta Ads Manager for a developer client showing results, reach and cost per lead for each campaign, with campaign names hidden" width="1322" height="430" loading="lazy">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/proof/dev-campaigns-results-mobile.jpg">
+          <img src="assets/proof/dev-campaigns-results-crop.jpg" alt="Meta Ads Manager for a developer client showing results, reach and cost per lead for each campaign, with campaign names hidden" width="1322" height="430" loading="lazy">
+        </picture>
       </figure>
     </div>
 
