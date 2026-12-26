@@ -82,6 +82,16 @@
   from = "/privacy"
   to = "/privacy.html"
   status = 200
+[[redirects]]
+  from = "/faq"
+  to = "/faq.html"
+  status = 200
+
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
 # 404 fallback
 [[redirects]]
   from = "/*"
