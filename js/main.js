@@ -17,11 +17,13 @@ const navMobile = document.querySelector('.nav-mobile');
 if (navToggle && navMobile) {
   navToggle.addEventListener('click', () => {
     navMobile.classList.toggle('open');
+    navToggle.classList.toggle('open', navMobile.classList.contains('open'));
     document.body.style.overflow = navMobile.classList.contains('open') ? 'hidden' : '';
   });
   navMobile.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', () => {
       navMobile.classList.remove('open');
+      navToggle.classList.remove('open');
       document.body.style.overflow = '';
     });
   });
@@ -40,12 +42,12 @@ const revealObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
 // Set active nav link based on current page
-const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+const pageKey = (p) => (p || '').split('#')[0].split('?')[0].split('/').filter(Boolean).pop()?.replace(/\.html$/, '') || 'index';
+const currentKey = pageKey(window.location.pathname);
 document.querySelectorAll('.nav-links a, .nav-mobile a').forEach(link => {
-  const href = link.getAttribute('href');
-  if (href === currentPath || (currentPath === '' && href === 'index.html')) {
-    link.classList.add('active');
-  }
+  const href = link.getAttribute('href') || '';
+  if (href.startsWith('http') || link.classList.contains('btn')) return;
+  if (pageKey(href) === currentKey) link.classList.add('active');
 });
 
 // Smooth in-page anchor scrolling already handled by CSS scroll-behavior
