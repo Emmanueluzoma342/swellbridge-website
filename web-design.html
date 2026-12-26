@@ -5,162 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Web Design That Sells — Swellbridge Digital</title>
 <meta name="description" content="Conversion-focused website design for Nigerian businesses. Beautiful, fast, mobile-first sites built like sales tools, not online brochures. See real samples we've designed and built.">
-<link rel="stylesheet" href="css/main.css?v=3">
-<style>
-  .wd-hero { padding: 5rem 0 4rem; position: relative; overflow: hidden; }
-  .wd-hero-bg {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background:
-      radial-gradient(circle at 20% 30%, rgba(46,107,255,0.08) 0%, transparent 50%),
-      radial-gradient(circle at 80% 70%, rgba(212,162,76,0.08) 0%, transparent 50%);
-    z-index: 0;
-  }
-  .wd-hero-inner { position: relative; z-index: 1; }
-  .wd-hero h1 { font-size: clamp(2.5rem, 5.5vw, 5.5rem); margin: 1.5rem 0 1.75rem; max-width: 1000px; }
-  .wd-hero-sub { font-size: 1.2rem; max-width: 700px; color: var(--ink-soft); margin-bottom: 2rem; }
-
-  /* Portfolio grid */
-  .portfolio {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-    margin-top: 3rem;
-  }
-  @media (max-width: 800px) { .portfolio { grid-template-columns: 1fr; } }
-  .portfolio-card {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    display: block;
-  }
-  .portfolio-card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-xl);
-    border-color: var(--electric-soft);
-  }
-  .portfolio-preview {
-    aspect-ratio: 16/10;
-    position: relative;
-    overflow: hidden;
-  }
-  .portfolio-preview iframe {
-    position: absolute;
-    top: 0; left: 0;
-    width: 200%;
-    height: 200%;
-    transform: scale(0.5);
-    transform-origin: top left;
-    pointer-events: none;
-    border: none;
-  }
-  .portfolio-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(10,31,68,0) 0%, rgba(10,31,68,0.85) 100%);
-    display: flex;
-    align-items: flex-end;
-    padding: 1.5rem;
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .portfolio-card:hover .portfolio-overlay { opacity: 1; }
-  .portfolio-overlay-cta {
-    background: var(--amber);
-    color: var(--navy-deep);
-    padding: 0.8rem 1.4rem;
-    border-radius: 100px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-  .portfolio-body { padding: 1.75rem; }
-  .portfolio-tag {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--electric);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-  }
-  .portfolio-body h3 { font-size: 1.5rem; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
-  .portfolio-body p { font-size: 0.95rem; }
-  .portfolio-meta {
-    display: flex;
-    gap: 1rem;
-    margin-top: 1.25rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--line);
-    font-size: 0.82rem;
-    color: var(--ink-mute);
-  }
-  .portfolio-meta span::before { content: "•"; margin-right: 0.5rem; color: var(--electric); }
-
-  /* Approach grid */
-  .approach-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    margin-top: 3rem;
-  }
-  @media (max-width: 800px) { .approach-grid { grid-template-columns: 1fr; } }
-  .approach-card {
-    padding: 2rem 0;
-    border-top: 2px solid var(--ink);
-  }
-  .approach-card h4 {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    margin-bottom: 0.75rem;
-    margin-top: 1rem;
-  }
-  .approach-card p { font-size: 1rem; line-height: 1.6; }
-  .approach-num {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1rem;
-    color: var(--electric);
-  }
-
-  /* Pricing tiers */
-  .web-pricing {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-top: 3rem;
-  }
-  @media (max-width: 1000px) { .web-pricing { grid-template-columns: 1fr; } }
-  .web-tier {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: 2.5rem 2rem;
-    transition: all 0.3s;
-    display: flex;
-    flex-direction: column;
-  }
-  .web-tier:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-  .web-tier.feat { background: var(--navy); color: #fff; border-color: var(--navy); }
-  .web-tier-tag { font-size: 0.78rem; font-weight: 600; color: var(--electric); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
-  .web-tier.feat .web-tier-tag { color: var(--amber); }
-  .web-tier h3 { font-size: 1.7rem; margin-bottom: 1rem; }
-  .web-tier.feat h3 { color: #fff; }
-  .web-tier-price { font-family: var(--font-display); font-size: 2.4rem; color: var(--navy); letter-spacing: -0.02em; margin-bottom: 0.25rem; line-height: 1; }
-  .web-tier.feat .web-tier-price { color: var(--amber); }
-  .web-tier-per { font-size: 0.9rem; color: var(--ink-mute); margin-bottom: 1.5rem; }
-  .web-tier.feat .web-tier-per { color: rgba(255,255,255,0.6); }
-  .web-tier ul { flex-grow: 1; margin-bottom: 1.5rem; }
-  .web-tier li { padding: 0.4rem 0; font-size: 0.92rem; color: var(--ink-soft); display: flex; gap: 0.6rem; }
-  .web-tier.feat li { color: rgba(255,255,255,0.82); }
-  .web-tier li::before { content: "✓"; color: var(--electric); font-weight: 700; }
-  .web-tier.feat li::before { color: var(--amber); }
-  .web-tier .btn { width: 100%; justify-content: center; }
-</style>
+<meta name="theme-color" content="#0A1F44">
+<link rel="stylesheet" href="css/main.css?v=4">
 <!-- swellbridge-ai-v1 -->
 <link rel="canonical" href="https://swellbridgedigital.com/web-design">
 <meta property="og:type" content="website">
@@ -293,7 +139,7 @@
       <a href="blog.html">Insights</a>
       <a href="faq.html">FAQ</a>
     </div>
-    <a href="https://wa.me/2348064158087?text=Hi%20Emmanuel%2C%20I%27m%20a%20developer%20and%20I%27d%20like%20to%20book%20a%20strategy%20call%20about%20my%20estate." class="btn btn-primary nav-cta">Book a strategy call</a>
+    <a href="https://wa.me/2348064158087?text=Hi%20Emmanuel%2C%20I%27m%20a%20developer%20and%20I%27d%20like%20to%20book%20a%20strategy%20call%20about%20my%20estate." class="btn btn-gold nav-cta">Book a strategy call</a>
     <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
   <div class="nav-mobile">
@@ -302,239 +148,85 @@
     <a href="about.html">About</a>
     <a href="blog.html">Insights</a>
     <a href="faq.html">FAQ</a>
-    <a href="meta-ads.html">Meta Ads</a>
+    <a href="meta-ads.html">Meta Adverts</a>
     <a href="funnels.html">Sales Funnels</a>
-    <a href="web-design.html">Web Design</a>
+    <a href="web-design.html">Websites</a>
     <a href="automation.html">Automation</a>
     <a href="contact.html">Contact</a>
-    <a href="https://wa.me/2348064158087?text=Hi%20Emmanuel%2C%20I%27m%20a%20developer%20and%20I%27d%20like%20to%20book%20a%20strategy%20call%20about%20my%20estate." class="btn btn-primary">Book a strategy call <span class="btn-arrow">&rarr;</span></a>
+    <a href="https://wa.me/2348064158087?text=Hi%20Emmanuel%2C%20I%27m%20a%20developer%20and%20I%27d%20like%20to%20book%20a%20strategy%20call%20about%20my%20estate." class="btn btn-gold">Book a strategy call <span class="btn-arrow">&rarr;</span></a>
   </div>
 </nav>
 
-<!-- HERO -->
-<section class="wd-hero">
-  <div class="wd-hero-bg"></div>
-  <div class="container wd-hero-inner">
-    <div class="reveal">
-      <span class="eyebrow">Web Design & Development</span>
-      <h1>Websites that look <em>beautiful</em> — and <em>actually</em> close.</h1>
-      <p class="wd-hero-sub">A pretty website that doesn't generate revenue is a brochure. We design websites that work as sales tools first — beautiful, mobile-first, fast, and engineered to turn visitors into customers.</p>
-      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
-        <a href="#portfolio" class="btn btn-primary btn-lg">See Real Samples ↓</a>
-        <a href="https://wa.me/2348064158087?text=Hi%20Emmanuel%2C%20I%27d%20like%20a%20website%20designed%20and%20built." class="btn btn-ghost btn-lg">Start a Project</a>
-      </div>
+<main>
+<section class="phero">
+  <div class="wrap">
+    <span class="kicker">Websites for developers</span>
+    <h1>A website that makes a buyer in London <em>feel safe sending millions.</em></h1>
+    <p class="lead">Nobody pays for property because a website looks pretty. They pay because it answers the one question in their head: <b>can I trust these people with my money?</b> That&rsquo;s what we design for.</p>
+    <div class="actions"><a href="https://wa.me/2348064158087?text=Hi%20Emmanuel%2C%20I%27m%20a%20developer%20and%20I%27d%20like%20to%20book%20a%20strategy%20call%20about%20my%20estate." class="btn btn-gold btn-lg">Book my free strategy call <span class="btn-arrow">&rarr;</span></a></div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="narrow prose reveal">
+    <span class="kicker">The problem with most developer websites</span>
+    <h2>Beautiful renders. <em>Zero reasons to trust.</em></h2>
+    <p>Most developer websites are brochures: big renders, a few adjectives and a contact form nobody checks. The buyer leaves with the same doubts they arrived with.</p>
+    <p>We build the opposite. Proof first: your documents, your progress photos, your finished projects, your real buyers. Then a clear price, a clear payment plan and one button that starts a conversation on WhatsApp, <b>where Nigerian buyers actually talk.</b></p>
+  </div>
+</section>
+
+<section class="sec warm">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">What your website includes</span><h2>Built to sell, not to sit there.</h2></div>
+    <div class="feat reveal">
+      <div><span class="n">01</span><h3>Proof people can check</h3><p>Registration, title documents, inspection days and named projects. Things a stranger can verify for themselves.</p></div>
+      <div><span class="n">02</span><h3>Estate pages that sell</h3><p>Each estate gets its own page: location, roads, payment plan, progress and what buyers are saying.</p></div>
+      <div><span class="n">03</span><h3>WhatsApp everywhere</h3><p>Every button opens a ready-written WhatsApp message, so your team knows what each enquiry is about.</p></div>
+      <div><span class="n">04</span><h3>Live availability</h3><p>Show which plots and units are still available, so buyers feel the urgency honestly.</p></div>
+      <div><span class="n">05</span><h3>Fast on any phone</h3><p>Built for Nigerian mobile data first, because that&rsquo;s where your buyers are scrolling.</p></div>
+      <div><span class="n">06</span><h3>Yours, outright</h3><p>The domain, the website and the data sit in your accounts. No hostage situations.</p></div>
     </div>
   </div>
 </section>
 
-<!-- APPROACH -->
-<section class="section-pad">
-  <div class="container">
-    <div class="reveal" style="max-width: 700px;">
-      <span class="eyebrow">Our Approach</span>
-      <h2 class="mt-sm">Three things <em>most websites get wrong.</em></h2>
-      <p class="lead mt-md">After years of building websites for Nigerian businesses, we've learned that almost every site fails in the same three ways. Here's what we do differently.</p>
+<section class="sec">
+  <div class="wrap">
+    <div class="head reveal"><span class="kicker">Live websites we&rsquo;ve built</span><h2>Go and look. They&rsquo;re live.</h2></div>
+    <div class="feat reveal">
+      <div><span class="n">Real estate &middot; Asaba</span><h3>CPAL</h3><p>A 12-page website with a live plot board and a Realtor Hub, running with adverts for realtors and buyers.</p></div>
+      <div><span class="n">Construction &amp; transport &middot; Benin City</span><h3>TONDIV Group</h3><p>Two very different businesses under one brand, each customer landing in the right place straight away.</p></div>
+      <div><span class="n">Travel &middot; Lagos</span><h3>Betini Trips &amp; Tours</h3><p>A 15-page site built on credentials anyone can verify, with eight WhatsApp buttons tracked separately.</p></div>
     </div>
-
-    <div class="approach-grid">
-      <div class="approach-card reveal">
-        <div class="approach-num">01</div>
-        <h4>Designed for selling, not showing off</h4>
-        <p>Every section has a job. Every CTA has a destination. We don't add features that look cool — we add ones that move people closer to a purchase.</p>
-      </div>
-      <div class="approach-card reveal">
-        <div class="approach-num">02</div>
-        <h4>Mobile-first, because Nigeria is mobile-first</h4>
-        <p>Over 80% of your traffic will be on phones. We design for thumbs and slow data connections first — then scale up beautifully to desktop.</p>
-      </div>
-      <div class="approach-card reveal">
-        <div class="approach-num">03</div>
-        <h4>Fast — like genuinely fast</h4>
-        <p>A 3-second load time costs you 40% of mobile visitors. Our sites typically load in under 1.5 seconds, even on 3G. Speed is conversion.</p>
-      </div>
-    </div>
+    <p class="mt-md"><a href="case-studies.html" class="link-line">Read how each one was built <span class="btn-arrow">&rarr;</span></a></p>
   </div>
 </section>
 
-<!-- PORTFOLIO -->
-<section class="section-pad section-warm" id="portfolio">
-  <div class="container">
-    <div class="reveal" style="max-width: 720px;">
-      <span class="eyebrow">Live Sample Sites</span>
-      <h2 class="mt-sm">Real websites. <em>Click any preview.</em></h2>
-      <p class="lead mt-md">These are real, working sample sites we've designed — across real estate, consulting, healthcare, and lifestyle. Click any preview to explore the full live site.</p>
-    </div>
-
-    <div class="portfolio">
-      <a href="samples/luxury-estates/" target="_blank" class="portfolio-card reveal">
-        <div class="portfolio-preview">
-          <iframe src="samples/luxury-estates/" loading="lazy" title="Luxury Estates preview"></iframe>
-          <div class="portfolio-overlay">
-            <span class="portfolio-overlay-cta">View Live Site →</span>
-          </div>
-        </div>
-        <div class="portfolio-body">
-          <div class="portfolio-tag">Real Estate · Luxury</div>
-          <h3>Luxury Estates Lagos</h3>
-          <p>Premium real estate developer site. Long-form sales structure, multi-tier listings, WhatsApp lead capture.</p>
-          <div class="portfolio-meta">
-            <span>Real Estate</span>
-            <span>Sales-focused</span>
-            <span>Mobile-first</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="samples/empire-consulting/" target="_blank" class="portfolio-card reveal">
-        <div class="portfolio-preview">
-          <iframe src="samples/empire-consulting/" loading="lazy" title="Empire Consulting preview"></iframe>
-          <div class="portfolio-overlay">
-            <span class="portfolio-overlay-cta">View Live Site →</span>
-          </div>
-        </div>
-        <div class="portfolio-body">
-          <div class="portfolio-tag">Consultant · Coach</div>
-          <h3>Empire Consulting</h3>
-          <p>Business coach landing page. Personal brand, free-training opt-in, social proof, qualification funnel.</p>
-          <div class="portfolio-meta">
-            <span>Consulting</span>
-            <span>Personal Brand</span>
-            <span>Lead Magnet</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="samples/serene-clinic/" target="_blank" class="portfolio-card reveal">
-        <div class="portfolio-preview">
-          <iframe src="samples/serene-clinic/" loading="lazy" title="Serene Clinic preview"></iframe>
-          <div class="portfolio-overlay">
-            <span class="portfolio-overlay-cta">View Live Site →</span>
-          </div>
-        </div>
-        <div class="portfolio-body">
-          <div class="portfolio-tag">Healthcare · Service</div>
-          <h3>Serene Family Clinic</h3>
-          <p>Family healthcare clinic. Trust-driven design, easy appointment booking, doctor profiles, service pricing.</p>
-          <div class="portfolio-meta">
-            <span>Healthcare</span>
-            <span>Trust-driven</span>
-            <span>Booking</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="samples/oak-and-amber/" target="_blank" class="portfolio-card reveal">
-        <div class="portfolio-preview">
-          <iframe src="samples/oak-and-amber/" loading="lazy" title="Oak & Amber preview"></iframe>
-          <div class="portfolio-overlay">
-            <span class="portfolio-overlay-cta">View Live Site →</span>
-          </div>
-        </div>
-        <div class="portfolio-body">
-          <div class="portfolio-tag">Lifestyle · Boutique</div>
-          <h3>Oak & Amber Studio</h3>
-          <p>Interior design boutique. Editorial aesthetic, project galleries, consultation booking, premium positioning.</p>
-          <div class="portfolio-meta">
-            <span>Boutique</span>
-            <span>Editorial</span>
-            <span>Premium</span>
-          </div>
-        </div>
-      </a>
-    </div>
+<section class="closing">
+  <div class="wrap reveal">
+    <span class="kicker">Next step</span>
+    <h2>Does your website <em>sell, or just sit there?</em></h2>
+    <p>Send us your current website, or tell us you don&rsquo;t have one yet. In 20 minutes, Emmanuel will tell you what&rsquo;s costing you buyers.</p>
+    <a href="https://wa.me/2348064158087?text=Hi%20Emmanuel%2C%20I%27m%20a%20developer%20and%20I%27d%20like%20to%20book%20a%20strategy%20call%20about%20my%20estate." class="btn btn-gold btn-lg">Book my free strategy call <span class="btn-arrow">&rarr;</span></a>
   </div>
 </section>
 
-<!-- PRICING -->
-<section class="section-pad" id="pricing">
-  <div class="container">
-    <div class="reveal text-center" style="max-width: 700px; margin: 0 auto;">
-      <span class="eyebrow center">Pricing</span>
-      <h2 class="mt-sm">Three packages. <em>Pick what fits.</em></h2>
-      <p class="lead mt-md">All packages include design, copywriting guidance, mobile optimisation, and Netlify deployment. Custom scopes available.</p>
-    </div>
+</main>
 
-    <div class="web-pricing">
-      <div class="web-tier reveal">
-        <div class="web-tier-tag">Starter</div>
-        <h3>One-Page Sales Site</h3>
-        <div class="web-tier-price">₦350k</div>
-        <div class="web-tier-per">One-time · Delivered in 7–10 days</div>
-        <ul>
-          <li>One long-form landing/sales page</li>
-          <li>Mobile-first responsive design</li>
-          <li>Conversion copywriting framework</li>
-          <li>WhatsApp lead capture</li>
-          <li>Analytics + Meta pixel setup</li>
-          <li>Free hosting on Netlify</li>
-          <li>2 rounds of revisions</li>
-        </ul>
-        <a href="https://wa.me/2348064158087?text=Hi%20Emmanuel%2C%20I%27d%20like%20the%20%E2%82%A6350k%20one-page%20site." class="btn btn-primary">Start the Build →</a>
-      </div>
-
-      <div class="web-tier feat reveal">
-        <div class="web-tier-tag">Most Popular</div>
-        <h3>Full Business Website</h3>
-        <div class="web-tier-price">₦750k</div>
-        <div class="web-tier-per">One-time · Delivered in 2–3 weeks</div>
-        <ul>
-          <li>Everything in Starter, plus:</li>
-          <li>5–7 pages (home, services, about, contact, etc)</li>
-          <li>Custom design system + brand integration</li>
-          <li>Blog/insights section</li>
-          <li>Multi-page SEO setup</li>
-          <li>Lead capture forms with email integration</li>
-          <li>Speed-optimised for Nigerian connections</li>
-          <li>3 rounds of revisions</li>
-        </ul>
-        <a href="https://wa.me/2348064158087?text=Hi%20Emmanuel%2C%20I%27d%20like%20the%20%E2%82%A6750k%20full%20website." class="btn btn-electric">Start the Build →</a>
-      </div>
-
-      <div class="web-tier reveal">
-        <div class="web-tier-tag">Premium</div>
-        <h3>Bespoke Website + Funnel</h3>
-        <div class="web-tier-price">₦1.5M<span style="font-size:1rem;color:var(--ink-mute);">+</span></div>
-        <div class="web-tier-per">From · Delivered in 4–6 weeks</div>
-        <ul>
-          <li>Everything in Full Business, plus:</li>
-          <li>Custom-built sales funnel</li>
-          <li>Multi-page sales page architecture</li>
-          <li>Email sequences (5–10 emails)</li>
-          <li>CRM integration (Mailchimp, ConvertKit, etc.)</li>
-          <li>Conversion optimisation post-launch</li>
-          <li>Custom interactive components / calculators</li>
-          <li>Unlimited revisions during build</li>
-        </ul>
-        <a href="https://wa.me/2348064158087?text=Hi%20Emmanuel%2C%20I%27d%20like%20the%20bespoke%20%E2%82%A61.5M%2B%20package." class="btn btn-primary">Start the Build →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="section-pad section-cream">
-  <div class="container-narrow text-center reveal">
-    <h2>Need something <em>different?</em></h2>
-    <p class="lead mt-sm">Every business is different. If your project doesn't fit cleanly into a package, send us a message and we'll scope it custom.</p>
-    <a href="https://wa.me/2348064158087?text=Hi%20Emmanuel%2C%20I%27d%20like%20to%20discuss%20a%20custom%20web%20design%20project." class="btn btn-primary btn-lg mt-md">Talk on WhatsApp →</a>
-  </div>
-</section>
-
-<!-- FOOTER -->
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <h3>Swellbridge<span style="color:var(--amber);">.</span></h3>
+        <h3>Swellbridge</h3>
         <p>A marketing agency in Benin City, Nigeria. We help real estate developers sell homes and land with realtor sales forces, Facebook and Instagram ads, and WhatsApp follow-up.</p>
       </div>
       <div>
-        <h4>Services</h4>
+        <h4>What we do</h4>
         <div class="footer-links">
-          <a href="real-estate.html">Real Estate</a>
-          <a href="meta-ads.html">Meta Ads</a>
-          <a href="funnels.html">Funnels</a>
-          <a href="web-design.html">Web Design</a>
+          <a href="real-estate.html">For developers</a>
+          <a href="meta-ads.html">Meta adverts</a>
+          <a href="funnels.html">Sales funnels</a>
+          <a href="web-design.html">Websites</a>
           <a href="automation.html">Automation</a>
         </div>
       </div>
@@ -551,19 +243,19 @@
       <div>
         <h4>Talk to us</h4>
         <div class="footer-links">
-          <a href="https://wa.me/2348064158087">WhatsApp</a>
-          <a href="mailto:hello@swellbridgedigital.com">Email</a>
-          <a href="contact.html">Book a call</a>
+          <a href="https://wa.me/2348064158087">WhatsApp 0806 415 8087</a>
+          <a href="mailto:hello@swellbridgedigital.com">hello@swellbridgedigital.com</a>
+          <a href="https://wa.me/2348064158087?text=Hi%20Emmanuel%2C%20I%27m%20a%20developer%20and%20I%27d%20like%20to%20book%20a%20strategy%20call%20about%20my%20estate.">Book a strategy call</a>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <div>© 2026 Swellbridge Digital · Founded by Emmanuel Uzoma Anofienem</div>
-      <div>Benin City, Nigeria · Clients across Nigeria</div>
+      <div>&copy; 2026 Swellbridge Digital &middot; Registered with the CAC &middot; Founded by Emmanuel Uzoma Anofienem</div>
+      <div>Benin City, Nigeria &middot; Clients across Nigeria and abroad</div>
     </div>
   </div>
 </footer>
 
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>
