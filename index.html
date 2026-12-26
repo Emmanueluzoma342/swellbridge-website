@@ -5,506 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Swellbridge Digital | Real Estate Marketing Agency for Nigerian Developers</title>
 <meta name="description" content="Swellbridge Digital helps Nigerian real estate developers sell homes and land with realtor sales forces, Facebook and Instagram ads, and WhatsApp follow-up. Based in Benin City, working across Nigeria.">
-<link rel="stylesheet" href="css/main.css">
-<style>
-  /* Homepage-specific */
-  .hero-home {
-    padding: 5rem 0 6rem;
-    position: relative;
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 5rem;
-    align-items: center;
-  }
-  @media (max-width: 900px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
-  }
-  .hero-title {
-    font-size: clamp(2.75rem, 6vw, 5.5rem);
-    margin: 1.5rem 0 1.75rem;
-  }
-  .hero-title .accent {
-    display: inline-block;
-    position: relative;
-  }
-  .hero-title .accent::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; bottom: 4%;
-    height: 12px;
-    background: var(--electric-soft);
-    z-index: -1;
-    border-radius: 2px;
-  }
-  .hero-sub {
-    font-size: 1.2rem;
-    color: var(--ink-soft);
-    line-height: 1.55;
-    max-width: 540px;
-    margin-bottom: 2.25rem;
-  }
-  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
-
-  /* Stat collage in hero right */
-  .hero-collage {
-    position: relative;
-    aspect-ratio: 4/5;
-  }
-  .collage-card {
-    position: absolute;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: 1.5rem;
-    box-shadow: var(--shadow-md);
-  }
-  .collage-card.c1 {
-    top: 0; left: 0;
-    width: 60%;
-    aspect-ratio: 1;
-    background: var(--navy);
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 2rem;
-    transform: rotate(-2deg);
-  }
-  .collage-card.c1 .big {
-    font-family: var(--font-display);
-    font-size: 3.5rem;
-    font-weight: 500;
-    line-height: 0.9;
-    color: var(--amber);
-    font-style: italic;
-  }
-  .collage-card.c1 .lbl {
-    font-size: 0.85rem;
-    color: rgba(255,255,255,0.7);
-    letter-spacing: 0.02em;
-  }
-  .collage-card.c2 {
-    top: 35%; right: 0;
-    width: 55%;
-    background: #fff;
-    transform: rotate(3deg);
-  }
-  .collage-card.c2 .quote {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1.05rem;
-    line-height: 1.45;
-    color: var(--ink);
-    margin-bottom: 0.85rem;
-  }
-  .collage-card.c2 .attr {
-    font-size: 0.78rem;
-    color: var(--ink-mute);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    font-weight: 600;
-  }
-  .collage-card.c3 {
-    bottom: 0; left: 10%;
-    width: 55%;
-    background: var(--electric-soft);
-    border-color: transparent;
-    transform: rotate(-1deg);
-  }
-  .collage-card.c3 .pill {
-    margin-bottom: 0.6rem;
-    background: var(--electric);
-    color: white;
-  }
-  .collage-card.c3 .big {
-    font-family: var(--font-display);
-    font-size: 1.7rem;
-    color: var(--navy);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-  }
-  @media (max-width: 900px) {
-    .hero-collage { aspect-ratio: 16/11; max-width: 460px; margin: 0 auto; }
-  }
-
-  /* Trust strip */
-  .trust-strip {
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding: 1.5rem 0;
-    background: rgba(245, 241, 232, 0.4);
-  }
-  .trust-inner {
-    display: flex;
-    align-items: center;
-    gap: 3rem;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .trust-inner span {
-    font-size: 0.82rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--ink-mute);
-    font-weight: 500;
-  }
-  .trust-inner span::before { content: "✦"; color: var(--amber); margin-right: 0.5rem; }
-
-  /* Section: Two outcomes */
-  .outcomes-wrap {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    margin-top: 4rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    background: #fff;
-  }
-  @media (max-width: 800px) { .outcomes-wrap { grid-template-columns: 1fr; } }
-  .outcome {
-    padding: 3rem 2.5rem;
-    position: relative;
-  }
-  .outcome + .outcome { border-left: 1px solid var(--line); }
-  @media (max-width: 800px) {
-    .outcome + .outcome { border-left: none; border-top: 1px solid var(--line); }
-  }
-  .outcome-num {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1.05rem;
-    color: var(--electric);
-    margin-bottom: 1rem;
-  }
-  .outcome h3 {
-    font-size: 1.65rem;
-    margin-bottom: 0.85rem;
-  }
-  .outcome p { font-size: 1rem; }
-
-  /* Services overview cards */
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-top: 3rem;
-  }
-  @media (max-width: 900px) { .services-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 600px) { .services-grid { grid-template-columns: 1fr; } }
-  .service-card {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: 2rem;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    min-height: 280px;
-  }
-  .service-card::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--electric), var(--amber));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .service-card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--electric-soft);
-  }
-  .service-card:hover::before { transform: scaleX(1); }
-  .service-icon {
-    width: 44px; height: 44px;
-    border-radius: 12px;
-    background: var(--electric-soft);
-    color: var(--electric);
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 1.25rem;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.2rem;
-    font-style: italic;
-  }
-  .service-card h4 {
-    font-size: 1.3rem;
-    margin-bottom: 0.6rem;
-    letter-spacing: -0.015em;
-  }
-  .service-card p {
-    font-size: 0.95rem;
-    flex-grow: 1;
-    margin-bottom: 1.25rem;
-  }
-  .service-card-link {
-    color: var(--ink);
-    font-size: 0.9rem;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    transition: color 0.2s;
-  }
-  .service-card-link:hover { color: var(--electric); }
-  .service-card-link::after {
-    content: "→";
-    transition: transform 0.2s;
-  }
-  .service-card-link:hover::after { transform: translateX(4px); }
-
-  /* How we work — 3 step process */
-  .process {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3rem;
-    margin-top: 4rem;
-    position: relative;
-  }
-  @media (max-width: 800px) { .process { grid-template-columns: 1fr; gap: 2.5rem; } }
-  .process-line {
-    position: absolute;
-    top: 24px;
-    left: 8%;
-    right: 8%;
-    height: 1px;
-    background: repeating-linear-gradient(90deg, var(--line-strong) 0 8px, transparent 8px 14px);
-    z-index: 0;
-  }
-  @media (max-width: 800px) { .process-line { display: none; } }
-  .process-step {
-    text-align: center;
-    position: relative;
-    z-index: 1;
-  }
-  .process-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px; height: 48px;
-    border-radius: 50%;
-    background: var(--navy);
-    color: var(--amber);
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1.25rem;
-    margin-bottom: 1.25rem;
-    border: 4px solid var(--bg);
-  }
-  .process-step h4 {
-    font-size: 1.3rem;
-    margin-bottom: 0.65rem;
-  }
-  .process-step p { font-size: 0.95rem; }
-
-  /* Big testimonial */
-  .testimonial-feature {
-    background: var(--navy);
-    color: #fff;
-    border-radius: var(--radius-xl);
-    padding: 4.5rem 3.5rem;
-    margin: 0 auto;
-    max-width: 1000px;
-    position: relative;
-    overflow: hidden;
-  }
-  .testimonial-feature::before {
-    content: "“";
-    position: absolute;
-    top: -50px; left: 30px;
-    font-family: var(--font-display);
-    font-size: 14rem;
-    color: var(--amber);
-    opacity: 0.3;
-    line-height: 1;
-  }
-  .testimonial-text {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: clamp(1.4rem, 2.5vw, 2rem);
-    line-height: 1.35;
-    color: #fff;
-    letter-spacing: -0.01em;
-    margin-bottom: 2rem;
-    position: relative;
-  }
-  .testimonial-attr {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    border-top: 1px solid rgba(255,255,255,0.15);
-    padding-top: 1.5rem;
-  }
-  .testimonial-attr-name {
-    font-weight: 600;
-    color: #fff;
-    font-size: 1rem;
-    margin-bottom: 0.15rem;
-  }
-  .testimonial-attr-role {
-    color: rgba(255,255,255,0.6);
-    font-size: 0.88rem;
-  }
-  .testimonial-badge {
-    margin-left: auto;
-    background: rgba(212, 162, 76, 0.15);
-    color: var(--amber);
-    padding: 0.4rem 0.85rem;
-    border-radius: 100px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    border: 1px solid rgba(212, 162, 76, 0.3);
-  }
-  @media (max-width: 700px) {
-    .testimonial-feature { padding: 3rem 1.75rem; }
-    .testimonial-badge { display: none; }
-  }
-
-  /* Results strip */
-  .results-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    margin-top: 4rem;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-  @media (max-width: 800px) { .results-strip { grid-template-columns: 1fr 1fr; } }
-  .result-item {
-    padding: 2.5rem 1.5rem;
-    text-align: center;
-    border-right: 1px solid var(--line);
-  }
-  .result-item:last-child { border-right: none; }
-  @media (max-width: 800px) {
-    .result-item:nth-child(2n) { border-right: none; }
-    .result-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-  }
-  .result-big {
-    font-family: var(--font-display);
-    font-size: clamp(2.2rem, 4.5vw, 3.5rem);
-    font-weight: 500;
-    color: var(--navy);
-    letter-spacing: -0.03em;
-    line-height: 1;
-    margin-bottom: 0.5rem;
-  }
-  .result-big em {
-    font-style: italic;
-    color: var(--electric);
-    font-weight: 400;
-  }
-  .result-lbl {
-    font-size: 0.82rem;
-    color: var(--ink-mute);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-weight: 500;
-    line-height: 1.3;
-  }
-
-  /* Who it's for */
-  .who-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-top: 3rem;
-  }
-  @media (max-width: 900px) { .who-grid { grid-template-columns: 1fr; } }
-  .who-card {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    transition: all 0.3s;
-  }
-  .who-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-  }
-  .who-image {
-    aspect-ratio: 16/9;
-    background-size: cover;
-    background-position: center;
-    position: relative;
-  }
-  .who-rd { background: linear-gradient(135deg, var(--navy) 0%, var(--electric) 100%); }
-  .who-consultants { background: linear-gradient(135deg, #2C3E50 0%, var(--amber) 100%); }
-  .who-services { background: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, var(--electric) 100%); }
-  .who-image-mark {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: rgba(255,255,255,0.85);
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 2.5rem;
-    letter-spacing: -0.02em;
-  }
-  .who-body { padding: 1.75rem; }
-  .who-body h4 { font-size: 1.3rem; margin-bottom: 0.6rem; }
-  .who-body p { font-size: 0.95rem; margin-bottom: 1.25rem; }
-  .who-body a {
-    color: var(--electric);
-    font-weight: 600;
-    font-size: 0.9rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-  .who-body a::after { content: "→"; transition: transform 0.2s; }
-  .who-body a:hover::after { transform: translateX(4px); }
-
-  /* CTA section */
-  .cta-section {
-    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
-    border-radius: var(--radius-xl);
-    padding: 5rem 3rem;
-    text-align: center;
-    color: #fff;
-    position: relative;
-    overflow: hidden;
-  }
-  .cta-section::before {
-    content: "";
-    position: absolute;
-    top: -200px; right: -200px;
-    width: 500px; height: 500px;
-    background: radial-gradient(circle, rgba(46,107,255,0.3) 0%, transparent 70%);
-    border-radius: 50%;
-  }
-  .cta-section::after {
-    content: "";
-    position: absolute;
-    bottom: -150px; left: -150px;
-    width: 400px; height: 400px;
-    background: radial-gradient(circle, rgba(212,162,76,0.2) 0%, transparent 70%);
-    border-radius: 50%;
-  }
-  .cta-section > * { position: relative; z-index: 1; }
-  .cta-section h2 {
-    color: #fff;
-    margin-bottom: 1rem;
-    font-size: clamp(2rem, 4vw, 3.2rem);
-  }
-  .cta-section p {
-    color: rgba(255,255,255,0.75);
-    font-size: 1.15rem;
-    max-width: 600px;
-    margin: 0 auto 2.5rem;
-  }
-  .cta-section .btn { background: var(--amber); color: var(--navy-deep); }
-  .cta-section .btn:hover { background: #E8B85F; }
-</style>
+<meta name="theme-color" content="#0A1F44">
+<!-- sb-head -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','26786909137584547');fbq('track','PageView');</script>
+<!-- /sb-head -->
+<link rel="stylesheet" href="css/main.css?v=7">
 <!-- swellbridge-ai-v1 -->
 <link rel="canonical" href="https://swellbridgedigital.com/">
 <meta property="og:type" content="website">
@@ -635,314 +143,461 @@
  ]
 }
 </script>
+<style>
+/* ===== Home v4 ===== */
+.hx { background: var(--navy); color: #EEF1F7; position: relative; overflow: hidden; padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem); }
+.hx::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(55% 70% at 80% 20%, rgba(46,107,255,0.28), transparent 62%),
+    radial-gradient(45% 60% at 0% 100%, rgba(224,174,82,0.14), transparent 60%);
+}
+.hx::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+  background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(180deg, #000, transparent 85%); -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%);
+}
+.hx-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(2.5rem, 5vw, 5rem); align-items: center; margin-bottom: clamp(3rem, 6vw, 4.5rem); }
+.hx .kicker { color: var(--amber); }
+.hx .hx-sub { margin-top: 1.4rem; }
+.hx h1 { color: #fff; font-size: clamp(3.1rem, 6.6vw, 6rem); margin: 1.2rem 0 0.4rem; max-width: 13ch; }
+.hx h1 sup { font-size: 0.45em; color: var(--amber); vertical-align: top; position: relative; top: 0.05em; }
+.hx-foot { font-size: 0.98rem; color: rgba(238,241,247,0.66); font-style: italic; margin-bottom: 1.6rem; }
+.hx-sub { font-size: clamp(1.15rem, 1.6vw, 1.32rem); line-height: 1.55; color: rgba(238,241,247,0.9); max-width: 34rem; margin-bottom: 2rem; }
+.hx-sub b { color: #fff; }
+.hx-actions { display: flex; flex-wrap: wrap; gap: 1.2rem 1.8rem; align-items: center; }
+.hx .link-line { color: #fff; }
+.hx-trust { margin-top: 2rem; padding-top: 1.3rem; border-top: 1px solid var(--line-dark); font-weight: 700; font-size: 1.05rem; color: #fff; max-width: 34rem; }
+.hx-trust span { display: block; font-weight: 400; font-size: 0.92rem; color: rgba(238,241,247,0.66); margin-top: 0.2rem; }
+
+.vsl { position: relative; margin: 0 0 0 auto; width: 100%; max-width: 430px; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; background: #0d1a38; box-shadow: var(--shadow-xl), 0 0 0 1px rgba(255,255,255,0.08); }
+.vsl video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vsl-play {
+  position: absolute; inset: 0; display: block; color: #fff; text-align: center; background: rgba(6,19,48,0.12);
+}
+.vsl-btn {
+  position: absolute; left: 50%; top: 48%; translate: -50% -50%; width: 92px; height: 92px; border-radius: 50%;
+  background: var(--amber); color: var(--navy-deep); display: grid; place-items: center; padding-left: 5px;
+  box-shadow: 0 0 0 0 rgba(224,174,82,0.6); animation: pulse 2.6s ease-out infinite; transition: transform 0.3s var(--ease);
+}
+.vsl-play:hover .vsl-btn { transform: scale(1.07); }
+.vsl-label { position: absolute; left: 50%; top: calc(48% + 70px); translate: -50% 0; width: max-content; max-width: 88%; padding: 0.7rem 1.1rem; border-radius: 12px; background: rgba(6,19,48,0.88); font-family: var(--font-display); font-stretch: 90%; font-weight: 800; font-size: 1.2rem; line-height: 1.2; }
+.vsl-label small { display: block; font-family: var(--font-body); font-weight: 500; font-size: 0.85rem; color: rgba(255,255,255,0.75); margin-top: 0.3rem; }
+.vsl.playing .vsl-play { display: none; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(224,174,82,0.55); } 70%, 100% { box-shadow: 0 0 0 26px rgba(224,174,82,0); } }
+
+/* Letter */
+.letter { font-size: 1.22rem; line-height: 1.7; }
+.letter p { margin-bottom: 1.25rem; }
+.letter-date { font-size: 0.9rem !important; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber-deep) !important; }
+.letter-hi { font-family: var(--font-display); font-stretch: 90%; font-weight: 800; font-size: 2rem; color: var(--ink); margin-top: 1.4rem; }
+.letter .pull { font-family: var(--font-display); font-stretch: 88%; font-weight: 800; font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.15; letter-spacing: -0.015em; color: var(--ink); margin: 2.2rem 0; }
+.chat { background: #EAE6DF; border-radius: 16px; padding: 1.2rem; margin: 2rem 0; display: flex; flex-direction: column; gap: 0.6rem; font-size: 1.02rem; line-height: 1.4; }
+.chat p { margin: 0 !important; padding: 0.6rem 0.9rem; border-radius: 12px; max-width: 85%; }
+.chat .them { background: #fff; }
+.chat .me { background: #D9F7D0; margin-left: auto !important; }
+.chat .seen { background: none; padding: 0.2rem 0 0; text-align: center; max-width: none; color: #A3381F; font-weight: 700; font-size: 0.9rem; }
+.sig { display: flex; align-items: center; gap: 1.1rem; margin-top: 2.4rem; }
+.sig img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; border: 3px solid var(--amber); }
+.sig b { display: block; font-size: 1.15rem; color: var(--ink); }
+.sig span { font-size: 0.98rem; color: var(--ink-mute); }
+.letter-cta { margin-top: 2.6rem; }
+
+/* Beacons */
+.beacons-sec { background: var(--navy); }
+.bk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+.bk { background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: clamp(1.8rem, 3vw, 2.6rem); transition: border-color 0.3s, background 0.3s, transform 0.4s var(--ease); }
+.bk:hover { border-color: rgba(224,174,82,0.55); background: rgba(255,255,255,0.07); transform: translateY(-4px); }
+.bk-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.4rem; }
+.bk-n { font-family: var(--font-display); font-stretch: 70%; font-weight: 900; font-size: 3.4rem; line-height: 1; color: var(--amber); }
+.bk-plot { width: 52px; height: 40px; }
+.bk-plot rect { fill: none; stroke: rgba(255,255,255,0.3); stroke-dasharray: 2 3; }
+.bk-plot circle { fill: rgba(255,255,255,0.3); }
+.bk-plot circle.on { fill: var(--amber); }
+.bk h3 { font-size: clamp(2rem, 3.4vw, 2.7rem); color: #fff; text-transform: uppercase; font-stretch: 75%; font-weight: 900; letter-spacing: 0; }
+.bk-line { font-weight: 700; color: var(--amber) !important; font-size: 1.12rem; margin: 0.3rem 0 0.9rem; }
+.bk p { font-size: 1.04rem; }
+.bk-get { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.12); font-size: 0.98rem !important; }
+.bk-get b { color: #fff; }
+.bk-count { margin-top: 2.6rem; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 2rem; align-items: baseline; padding: 2rem 0 0; border-top: 1px solid var(--line-dark); }
+.bk-count h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+
+/* Receipts */
+.rc { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding: 3rem 0; border-top: 1px solid var(--line); }
+.rc-num { font-family: var(--font-display); font-stretch: 75%; font-weight: 900; font-size: clamp(3rem, 6vw, 4.8rem); line-height: 1; color: var(--ink); margin: 1.1rem 0 0.5rem; letter-spacing: -0.01em; }
+.rc-what { font-size: 1.2rem; font-weight: 700; color: var(--ink); margin-bottom: 1.1rem; }
+.rc-copy > p { margin-bottom: 1.4rem; }
+.rc .bigquote { border-left: 5px solid var(--amber); padding-left: 1.3rem; font-size: clamp(1.35rem, 2.3vw, 1.8rem); }
+.rc-wide { grid-template-columns: 1fr; gap: 2rem; }
+.rc-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }
+.rc-split .rc-what { margin-bottom: 0; }
+.rc-note { font-size: 0.92rem; color: var(--ink-mute); margin-top: -0.8rem; }
+.rc-strip { display: grid; grid-template-columns: 1fr 1fr auto; gap: 2rem; align-items: center; padding-top: 2.4rem; border-top: 1px solid var(--line); }
+.rc-strip div { font-size: 1.02rem; }
+.rc-strip b { font-family: var(--font-display); font-stretch: 85%; font-weight: 800; font-size: 1.35rem; color: var(--ink); display: block; }
+.rc-strip span { display: inline-block; margin-top: 0.3rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber-deep); }
+
+/* Monday */
+.monday h2 { margin: 1rem 0 1.6rem; }
+.monday p { font-size: 1.2rem; margin-bottom: 1.2rem; }
+.monday-end { font-weight: 700; color: var(--ink) !important; border-left: 5px solid var(--amber); padding-left: 1.1rem; margin-top: 2rem; }
+
+/* Steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-bottom: 4rem; counter-reset: s; }
+.steps li { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 2rem; position: relative; }
+.steps li > span { display: inline-grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--navy); color: var(--amber); font-family: var(--font-display); font-weight: 900; font-size: 1.4rem; margin-bottom: 1.2rem; }
+.steps h3 { margin-bottom: 0.7rem; }
+.steps p { font-size: 1.02rem; }
+
+/* Team */
+.team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.team div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem 1.6rem; }
+.team b { display: block; font-family: var(--font-display); font-stretch: 90%; font-weight: 800; font-size: 1.3rem; color: var(--ink); margin-bottom: 0.3rem; }
+.team span { font-size: 1rem; color: var(--ink-soft); }
+.team div:first-child { background: var(--navy); border-color: var(--navy); }
+.team div:first-child b { color: var(--amber); }
+.team div:first-child span { color: rgba(255,255,255,0.85); }
+
+.closing .ps { margin-top: 3rem; font-size: 1.05rem; color: rgba(238,241,247,0.75); }
+.closing .ps b { color: var(--amber); }
+
+@media (max-width: 1020px) {
+  .hx-grid { grid-template-columns: 1fr; }
+  .vsl { margin: 0 auto; max-width: 400px; }
+  .rc { grid-template-columns: 1fr; }
+  .rc-strip { grid-template-columns: 1fr; }
+  .team { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .hx .hx-sub { margin-top: 1.4rem; }
+.hx h1 { font-size: clamp(3rem, 15vw, 4.4rem); }
+  .bk-grid, .steps, .team, .rc-split, .bk-count { grid-template-columns: 1fr; }
+  .letter { font-size: 1.12rem; }
+  .vsl-btn { width: 78px; height: 78px; }
+  .hx-actions .link-line { margin: 0 auto; }
+}
+
+</style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav class="nav">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo">
-      <span class="nav-logo-mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0 L13.5 9 L24 12 L13.5 15 L12 24 L10.5 15 L0 12 L10.5 9 Z"/></svg></span>
-      Swellbridge
+    <a href="index.html" class="nav-logo" aria-label="Swellbridge Digital, home">
+      <span class="nav-wordmark">Swellbridge</span><span class="nav-sub">Digital</span>
     </a>
     <div class="nav-links">
-      <a href="real-estate.html">Real Estate</a>
-      <a href="meta-ads.html">Meta Ads</a>
-      <a href="funnels.html">Funnels</a>
-      <a href="web-design.html">Web Design</a>
-      <a href="automation.html">Automation</a>
+      <a href="real-estate.html">For Developers</a>
       <a href="case-studies.html">Results</a>
-      <a href="blog.html">Insights</a>
       <a href="about.html">About</a>
+      <a href="blog.html">Insights</a>
+      <a href="faq.html">FAQ</a>
     </div>
-    <a href="https://wa.me/2348064158087?text=Hi%20Emmanuel%2C%20I%20visited%20Swellbridge%20Digital%20and%20I%27d%20like%20to%20talk." class="btn btn-primary nav-cta">Book a Call</a>
+    <a href="book.html" class="btn btn-gold nav-cta">Book a strategy call</a>
     <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
   <div class="nav-mobile">
-    <a href="real-estate.html">Real Estate</a>
-    <a href="meta-ads.html">Meta Ads</a>
-    <a href="funnels.html">Funnels</a>
-    <a href="web-design.html">Web Design</a>
-    <a href="automation.html">Automation</a>
+    <a href="real-estate.html">For Developers</a>
     <a href="case-studies.html">Results</a>
-    <a href="blog.html">Insights</a>
     <a href="about.html">About</a>
+    <a href="blog.html">Insights</a>
+    <a href="faq.html">FAQ</a>
+    <a href="meta-ads.html">Meta Adverts</a>
+    <a href="funnels.html">Sales Funnels</a>
+    <a href="web-design.html">Websites</a>
+    <a href="automation.html">Automation</a>
     <a href="contact.html">Contact</a>
+    <a href="book.html" class="btn btn-gold">Book a strategy call <span class="btn-arrow">&rarr;</span></a>
   </div>
 </nav>
 
+<main>
 <!-- HERO -->
-<section class="hero-home">
-  <div class="container">
-    <div class="hero-grid">
-      <div class="reveal">
-        <span class="eyebrow">Strategic Growth Partner · Nigeria</span>
-        <h1 class="hero-title">We don't run ads. We build <span class="accent">businesses that <em>sell</em>.</span></h1>
-        <p class="hero-sub">Swellbridge Digital is the marketing partner for developers, consultants, and service businesses who are tired of vanity metrics and want a system that produces real revenue every month.</p>
-        <div class="hero-ctas">
-          <a href="https://wa.me/2348064158087?text=Hi%20Emmanuel%2C%20I%27d%20like%20to%20talk%20about%20working%20together." class="btn btn-primary btn-lg">Book a Discovery Call <span class="btn-arrow">→</span></a>
-          <a href="case-studies.html" class="btn btn-ghost btn-lg">See Our Results</a>
-        </div>
+<section class="hx">
+  <div class="wrap hx-grid">
+    <div class="hx-copy reveal">
+      <span class="kicker">For Nigerian property developers with homes or land to sell</span>
+      <h1 class="display">Your money is buried in that estate.</h1>
+      <p class="hx-sub">Every unpaid plot is your cash, stuck in the ground. We&rsquo;re the sales force that digs it out: realtors at your gate, serious buyers from here and abroad, and follow-up that chases <b>every person who asks</b>.</p>
+      <div class="hx-actions">
+        <a href="book.html" class="btn btn-gold btn-lg">Book my free strategy call <span class="btn-arrow">&rarr;</span></a>
+        <a href="#watch" class="link-line hx-watch" data-play>Watch the 3-minute video first</a>
       </div>
+      <p class="hx-trust">&ldquo;With consistent follow-ups, we closed it.&rdquo; <span>Iyabode Abiola, Natweng Realtors, after a &#8358;40M sale</span></p>
+    </div>
 
-      <div class="hero-collage reveal">
-        <div class="collage-card c1">
-          <span class="pill" style="background:rgba(212,162,76,0.15);color:var(--amber);border:1px solid rgba(212,162,76,0.3);align-self:flex-start;">Featured Result</span>
-          <div>
-            <div class="big">₦40M</div>
-            <div class="lbl">duplex deal closed · Natweng Realtors</div>
-          </div>
-        </div>
-        <div class="collage-card c2">
-          <p class="quote">"Emmanuel understands the market — and it shows in the results he got for us."</p>
-          <p class="attr">— Iyabode Abiola, Natweng Realtors</p>
-        </div>
-        <div class="collage-card c3">
-          <span class="pill">2,000+ realtors</span>
-          <p class="big">Built a realtor army for a major Lagos developer.</p>
-        </div>
-      </div>
+    <figure class="vsl reveal" id="watch">
+      <video id="vsl" src="january-video.mp4" poster="assets/vsl/vsl-poster.jpg" width="720" height="900" playsinline preload="none" aria-label="Emmanuel explains why a good estate can still sit unsold, and the four things every estate needs. Captions are on the video."></video>
+      <button type="button" class="vsl-play" aria-label="Play the video with sound">
+        <span class="vsl-btn"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+        <span class="vsl-label">Watch: why good estates sit unsold <small>3 minutes &middot; sound on</small></span>
+      </button>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <div class="proofbar reveal">
+      <div><div class="n">&#8358;40M</div><p class="l">Duplex sale closed with Natweng Realtors, Lagos</p><div class="t">Client&rsquo;s public review</div></div>
+      <div><div class="n">2,000+</div><p class="l">Realtors in one developer&rsquo;s sales network</p><div class="t">Client-attested</div></div>
+      <div><div class="n">4,579</div><p class="l">Farmland sign-ups from about &#8358;2.1M in adverts</p><div class="t">Verified in screenshots</div></div>
+      <div><div class="n">937</div><p class="l">Buyers signed up for one developer&rsquo;s plots, in Lagos and abroad</p><div class="t">Verified in Ads Manager</div></div>
     </div>
   </div>
 </section>
 
-<!-- TRUST STRIP -->
-<div class="trust-strip">
-  <div class="container trust-inner">
-    <span>Lagos</span>
-    <span>Benin City</span>
-    <span>Asaba</span>
-    <span>Port Harcourt</span>
-    <span>Abuja</span>
-  </div>
-</div>
-
-<!-- WHAT WE DO -->
-<section class="section-pad">
-  <div class="container">
-    <div class="reveal" style="max-width:760px;">
-      <span class="eyebrow">What We Do</span>
-      <h2 class="mt-sm">Two outcomes. <em>Everything else is machinery.</em></h2>
-      <p class="lead mt-md">Most agencies sell you services — Facebook ads, email, content, websites — like a menu. We sell results. The services are just the parts we assemble to deliver them.</p>
+<!-- LETTER -->
+<section class="sec white">
+  <div class="narrow letter">
+    <p class="letter-date">From the desk of Emmanuel Uzoma Anofienem, Benin City</p>
+    <p class="letter-hi">Dear developer,</p>
+    <p>You did the hard part.</p>
+    <p>You found the land. You fought for the documents. You paid the contractors, survived the delays and put something real on the ground that people can come and touch.</p>
+    <p>Then the selling started. And selling turned out to be <b>a different kind of hard.</b></p>
+    <div class="chat reveal" role="img" aria-label="An example chat: a buyer asks the price, gets an answer, and never replies.">
+      <p class="them">Good day. How much is the 3 bedroom?</p>
+      <p class="me">Good day sir. It&rsquo;s &#8358;45 million. When would you like to come and see it?</p>
+      <p class="seen">Seen &middot; 3 weeks ago</p>
     </div>
+    <p>People ask for the price and vanish. Realtors join your group and post &ldquo;good morning&rdquo; for six months. A buyer in Houston wants proof before sending millions, and nobody on your team has the time to give it.</p>
+    <p>Meanwhile, everybody has an idea for you. <i>Try TikTok. Get an influencer. Put up a billboard. Hire another marketer.</i></p>
+    <p class="pull">Here&rsquo;s what nobody tells you: your estate doesn&rsquo;t need another idea. It needs a <u class="hl">sales force.</u></p>
+    <p>People whose only job, every single day, is to bring you realtors, bring you buyers, and follow up with every person who asks until they pay or say no.</p>
+    <p>That&rsquo;s what my team and I build. Then we run it. And every week, we show you the numbers, so you never have to wonder what you&rsquo;re paying for.</p>
+    <div class="sig">
+      <img src="https://swellbridge.netlify.app/emmanuel.jpg" alt="Emmanuel Uzoma Anofienem" width="96" height="96" loading="lazy" onerror="this.style.display='none'">
+      <div><b>Emmanuel Uzoma Anofienem</b><span>Founder, Swellbridge Digital</span></div>
+    </div>
+    <div class="letter-cta"><a href="book.html" class="btn btn-gold btn-lg">Book my free strategy call <span class="btn-arrow">&rarr;</span></a></div>
+  </div>
+</section>
 
-    <div class="outcomes-wrap reveal">
-      <div class="outcome">
-        <div class="outcome-num">Outcome 01</div>
-        <h3>A consistent flow of qualified buyers</h3>
-        <p>Quality leads that are pre-filtered, ready to talk, and walk into inspections expecting to buy. Not vanity metrics, not WhatsApp lookers — real revenue.</p>
-      </div>
-      <div class="outcome">
-        <div class="outcome-num">Outcome 02</div>
-        <h3>A team & community that sells for you</h3>
-        <p>Whether that's a realtor army, a referral network, or a trained sales team — we build the distribution that compounds month after month.</p>
-      </div>
+<!-- FOUR BEACONS -->
+<section class="sec dark beacons-sec" id="system">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">The Four Beacons</span>
+      <h2>One missing beacon and <em>your sales go quiet.</em></h2>
+      <p class="lead">You&rsquo;d never buy land with a beacon missing. Yet most estates try to sell with one or two, then wonder why the phone stopped ringing. We put all four in place.</p>
+    </div>
+    <div class="bk-grid">
+      <article class="bk reveal">
+        <div class="bk-top"><span class="bk-n">01</span><svg class="bk-plot" viewBox="0 0 44 34" aria-hidden="true"><rect x="4" y="4" width="36" height="26"/><circle cx="4" cy="4" r="3.6" class="on"/><circle cx="40" cy="4" r="3.6"/><circle cx="4" cy="30" r="3.6"/><circle cx="40" cy="30" r="3.6"/></svg></div>
+        <h3>Cash</h3>
+        <p class="bk-line">The money that already asked.</p>
+        <p>Somebody already asked for your price. We go back to every one of them with an honest offer, a real deadline and a person who stays in touch. The closest money gets attention first.</p>
+        <p class="bk-get"><b>You get:</b> the offer, the messages and the follow-up plan.</p>
+      </article>
+      <article class="bk reveal">
+        <div class="bk-top"><span class="bk-n">02</span><svg class="bk-plot" viewBox="0 0 44 34" aria-hidden="true"><rect x="4" y="4" width="36" height="26"/><circle cx="4" cy="4" r="3.6"/><circle cx="40" cy="4" r="3.6" class="on"/><circle cx="4" cy="30" r="3.6"/><circle cx="40" cy="30" r="3.6"/></svg></div>
+        <h3>Realtors</h3>
+        <p class="bk-line">A WhatsApp group is not a sales force.</p>
+        <p>We recruit realtors who already sell, close to your estate. Then we make you the easiest developer in town to sell for, because everything they need is ready.</p>
+        <p class="bk-get"><b>You get:</b> recruitment adverts, a sign-up page, a realtor hub, training and sales materials.</p>
+      </article>
+      <article class="bk reveal">
+        <div class="bk-top"><span class="bk-n">03</span><svg class="bk-plot" viewBox="0 0 44 34" aria-hidden="true"><rect x="4" y="4" width="36" height="26"/><circle cx="4" cy="4" r="3.6"/><circle cx="40" cy="4" r="3.6"/><circle cx="4" cy="30" r="3.6" class="on"/><circle cx="40" cy="30" r="3.6"/></svg></div>
+        <h3>Buyers</h3>
+        <p class="bk-line">A price is not an answer.</p>
+        <p>Facebook and Instagram adverts reach buyers here and abroad, and send them to a page that answers their questions. Your team talks to people who already understand what they&rsquo;re buying.</p>
+        <p class="bk-get"><b>You get:</b> buyer adverts, graphics, videos, a sales page and enquiry forms.</p>
+      </article>
+      <article class="bk reveal">
+        <div class="bk-top"><span class="bk-n">04</span><svg class="bk-plot" viewBox="0 0 44 34" aria-hidden="true"><rect x="4" y="4" width="36" height="26"/><circle cx="4" cy="4" r="3.6"/><circle cx="40" cy="4" r="3.6"/><circle cx="4" cy="30" r="3.6"/><circle cx="40" cy="30" r="3.6" class="on"/></svg></div>
+        <h3>Trust</h3>
+        <p class="bk-line">People pay when they feel safe.</p>
+        <p>Nobody sends millions because an advert looked nice. So we put your documents, your finished work and your happy buyers where every prospect can see them.</p>
+        <p class="bk-get"><b>You get:</b> proof people can check, plus WhatsApp, email and SMS that keep them warm.</p>
+      </article>
+    </div>
+    <div class="bk-count reveal">
+      <h3>Then we count everything.</h3>
+      <p>How many people asked. How many came to inspect. How many inspections it took to get one sale. Once we know your numbers, we know what to do more of, and what to stop paying for.</p>
     </div>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="section-pad section-warm">
-  <div class="container">
-    <div class="reveal" style="max-width:680px;">
-      <span class="eyebrow">Services</span>
-      <h2 class="mt-sm">Every piece of the growth machine, <em>under one roof.</em></h2>
-      <p class="lead mt-md">Pick what you need or let us build the whole system. Each service is its own discipline — but they're far more powerful when they work together.</p>
+<!-- RECEIPTS -->
+<section class="sec" id="evidence">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">Proof</span>
+      <h2>Anybody can say &ldquo;trust us.&rdquo; <em>We brought receipts.</em></h2>
+      <p class="lead">Every number we show you carries a label. Verified means you can see the screenshot. Client-attested means it came from the client&rsquo;s own records. If we can&rsquo;t show it, we don&rsquo;t say it.</p>
     </div>
 
-    <div class="services-grid">
-      <div class="service-card reveal">
-        <div class="service-icon">M</div>
-        <h4>Meta & Google Ads</h4>
-        <p>Lead generation, retargeting, brand awareness. Real audience research, real creative, real optimisation — not boosted posts.</p>
-        <a href="meta-ads.html" class="service-card-link">Explore</a>
-      </div>
-
-      <div class="service-card reveal">
-        <div class="service-icon">F</div>
-        <h4>Sales Funnels</h4>
-        <p>Landing pages, sales pages, email sequences, lead routing. The infrastructure that turns clicks into customers.</p>
-        <a href="funnels.html" class="service-card-link">Explore</a>
-      </div>
-
-      <div class="service-card reveal">
-        <div class="service-icon">W</div>
-        <h4>Web Design</h4>
-        <p>Beautiful, fast, conversion-focused websites. Built like sales tools, not brochures. See real samples we've built.</p>
-        <a href="web-design.html" class="service-card-link">Explore</a>
-      </div>
-
-      <div class="service-card reveal">
-        <div class="service-icon">A</div>
-        <h4>Automation</h4>
-        <p>Zapier, Make, n8n, CRM integrations. Stop doing manually what should run by itself — and free up real selling time.</p>
-        <a href="automation.html" class="service-card-link">Explore</a>
-      </div>
-
-      <div class="service-card reveal">
-        <div class="service-icon">R</div>
-        <h4>Real Estate Partnerships</h4>
-        <p>Built for Nigerian developers. Buyer acquisition + realtor army recruitment + sales team enablement, end-to-end.</p>
-        <a href="real-estate.html" class="service-card-link">Explore</a>
-      </div>
-
-      <div class="service-card reveal">
-        <div class="service-icon">C</div>
-        <h4>Content & Branding</h4>
-        <p>Brand identity, video, social content, storytelling. The reason buyers trust you before they ever speak to your team.</p>
-        <a href="meta-ads.html#content" class="service-card-link">Explore</a>
+    <div class="rc reveal">
+      <figure class="exhibit-frame rc-img"><img src="assets/proof/iyabode-facebook-comment-clean.jpg" alt="Public Facebook comment from Iyabode Abiola of Natweng Realtors thanking Emmanuel after closing the deal" width="706" height="700" loading="lazy"></figure>
+      <div class="rc-copy">
+        <span class="tag">Exhibit A &middot; Public Facebook comment</span>
+        <div class="rc-num">&#8358;40,000,000</div>
+        <p class="rc-what">Duplex sale closed for Natweng Realtors, Lagos.</p>
+        <p>She was paying for adverts, but people asked a question or two and went cold before they ever inspected. We rebuilt the adverts, then built a WhatsApp follow-up that walked each person from the first message to the inspection.</p>
+        <blockquote class="bigquote">&ldquo;The deal did not come easy, but your expert guidance and well-structured ads brought in the right leads. With consistent follow-ups, we closed it.&rdquo;</blockquote>
+        <p class="cite"><b>Iyabode Abiola</b>, CEO, Natweng Realtors. The &#8358;40 million is her figure.</p>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- HOW WE WORK -->
-<section class="section-pad">
-  <div class="container">
-    <div class="reveal text-center" style="max-width:680px;margin:0 auto;">
-      <span class="eyebrow center">How We Work</span>
-      <h2 class="mt-sm">Three steps. <em>No fluff.</em></h2>
-    </div>
-
-    <div class="process">
-      <div class="process-line"></div>
-      <div class="process-step reveal">
-        <div class="process-num">i</div>
-        <h4>Discovery Call</h4>
-        <p>One short conversation. We learn your business, your numbers, what's broken, what's working. No pressure.</p>
-      </div>
-      <div class="process-step reveal">
-        <div class="process-num">ii</div>
-        <h4>Strategy & Setup</h4>
-        <p>We map the system you need, agree on scope, then build the machinery. Week 1 you're live.</p>
-      </div>
-      <div class="process-step reveal">
-        <div class="process-num">iii</div>
-        <h4>Run, Optimise, Scale</h4>
-        <p>We run the system, you see weekly reports, and we adjust based on real data — not guesses.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIAL FEATURE -->
-<section class="section-pad section-cream">
-  <div class="container">
-    <div class="testimonial-feature reveal">
-      <p class="testimonial-text">Working with Emmanuel was a game-changer. The expert guidance and well-structured ads brought in the right leads. With consistent follow-ups, we closed a ₦40 million deal. Real estate business owners who want real results should definitely connect with him.</p>
-      <div class="testimonial-attr">
+    <div class="rc rc-wide reveal">
+      <div class="rc-copy rc-split">
         <div>
-          <div class="testimonial-attr-name">Iyabode Abiola</div>
-          <div class="testimonial-attr-role">CEO · Natweng Realtors, Lagos</div>
+          <span class="tag">Exhibit B &middot; Live Meta Ads Manager</span>
+          <div class="rc-num">937 buyers</div>
+          <p class="rc-what">Signed up for one developer&rsquo;s waterfront plots. 784 in Lagos. 153 abroad.</p>
         </div>
-        <span class="testimonial-badge">✓ Verified · Public</span>
+        <p>A buyer abroad is scared of being scammed from far away. A buyer in Lagos cares about the road, the location and the price. One advert can&rsquo;t talk to both, so we built two separate paths. Every Lagos campaign came in under the &#8358;2,000 target, the cheapest at <b>&#8358;362 per sign-up</b>.</p>
+      </div>
+      <figure class="exhibit-frame">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/proof/dev-campaigns-results-mobile.jpg">
+          <img src="assets/proof/dev-campaigns-results-crop.jpg" alt="Meta Ads Manager for a developer client showing results, reach and cost per lead for each campaign, with campaign names hidden" width="1322" height="430" loading="lazy">
+        </picture>
+      </figure>
+      <p class="rc-note">Client name hidden at their request.</p>
+    </div>
+
+    <div class="rc-strip reveal">
+      <div><b>2,000+ realtors</b> in Landberry&rsquo;s network, with 10 acres sold through them. <span>Client-attested</span></div>
+      <div><b>4,579 sign-ups</b> for farmland from about &#8358;2.1M in adverts, for Landberry and GLI Farms. <span>Verified</span></div>
+      <a href="case-studies.html" class="btn btn-ghost">See every case study <span class="btn-arrow">&rarr;</span></a>
+    </div>
+    <div class="mid-cta reveal"><a href="book.html" class="btn btn-gold btn-lg">I want results like these <span class="btn-arrow">&rarr;</span></a><span class="cta-note">Free strategy call. No pressure to say yes.</span></div>
+  </div>
+</section>
+
+<!-- MONDAY -->
+<section class="sec warm">
+  <div class="narrow monday reveal">
+    <span class="kicker">What it feels like</span>
+    <h2>Picture a Monday when your phone rings <em>before breakfast.</em></h2>
+    <p>It&rsquo;s 7am. One of your realtors has two people coming to inspect by noon, and she wants to know someone will be at the gate.</p>
+    <p>The next message is from a man in Houston. He asked about your estate in October and went quiet. Somebody called him back. He has now seen your documents, and he wants to know how to pay.</p>
+    <p>On Friday, you open one page. You see who asked, who inspected and who paid. You don&rsquo;t chase anybody to find out.</p>
+    <p>And when you drive in that evening, there&rsquo;s a car parked where nobody parked last month.</p>
+    <p class="monday-end">We can&rsquo;t tell you the date of that Monday. Nobody honest can. We can show you the work that brings it.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS + GUARANTEE -->
+<section class="sec">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">How it works</span>
+      <h2>From &ldquo;nobody&rsquo;s buying&rdquo; to <em>&ldquo;when can I inspect?&rdquo;</em></h2>
+    </div>
+    <ol class="steps reveal">
+      <li><span>1</span><h3>Your strategy call</h3><p>30 minutes with Emmanuel. You tell us what happens when people ask, inspect and leave. We tell you which beacon is missing and what we&rsquo;d fix first. Free.</p></li>
+      <li><span>2</span><h3>The first 30 days</h3><p>We build what your estate needs: the offer, the pages, the adverts, the realtor materials and the follow-up. Week one runs as a test, before your budget grows.</p></li>
+      <li><span>3</span><h3>Every week after</h3><p>We run it, improve it and send you one clear report you can check against your own ad account.</p></li>
+    </ol>
+
+    <div class="guarantee reveal">
+      <div class="seal">Your<span>date</span>in writing</div>
+      <div>
+        <h2>No &ldquo;soon.&rdquo; No &ldquo;next week.&rdquo; <em>A date, in writing.</em></h2>
+        <p>Before we start, you know the exact day your first adverts go live. And everything we build, from the advert account to the website, the domain and every buyer&rsquo;s details, is in your company&rsquo;s name. If we ever part ways, it all stays with you.</p>
+        <p class="small">The date depends on getting your photos, prices, documents and approvals on time. You get the list on day one.</p>
+      </div>
+    </div>
+    <div class="mid-cta reveal"><a href="book.html" class="btn btn-gold btn-lg">Book my free strategy call <span class="btn-arrow">&rarr;</span></a></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="sec warm">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">Who works on your estate</span>
+      <h2>One team. One number. <em>Zero excuses.</em></h2>
+      <p class="lead">No chasing a designer, begging an ads person and waiting on a web guy. One team builds it, and Emmanuel answers for all of it.</p>
+    </div>
+    <div class="team reveal">
+      <div><b>Emmanuel</b><span>Leads your strategy. You can reach him directly.</span></div>
+      <div><b>Marketing strategist</b><span>Plans the campaigns and writes the words.</span></div>
+      <div><b>Ads specialist</b><span>Runs and tests your adverts every day.</span></div>
+      <div><b>Creative producer</b><span>Makes your graphics and videos.</span></div>
+      <div><b>Builder</b><span>Sets up your pages, forms and follow-up.</span></div>
+      <div><b>Operations manager</b><span>Keeps every date we promised you.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FIT -->
+<section class="sec">
+  <div class="wrap fit2">
+    <div class="reveal">
+      <span class="kicker">Read this before you book</span>
+      <h2>We&rsquo;ll turn you down <em>if we can&rsquo;t sell your estate.</em></h2>
+      <p class="lead">We only take on estates we believe we can sell. So please be honest with yourself here.</p>
+    </div>
+    <div class="fit2-cols reveal">
+      <div>
+        <h3>Book if</h3>
+        <ul class="checks">
+          <li>You own or run the company that owns the estate.</li>
+          <li>You have homes, plots or off-plan units ready to sell.</li>
+          <li>Someone on your team can pick up when buyers call.</li>
+          <li>You want a system that keeps selling, not a one-off boost.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Please don&rsquo;t book if</h3>
+        <ul class="crosses">
+          <li>Your documents aren&rsquo;t ready for a buyer to see.</li>
+          <li>You want leads, but nobody will call them.</li>
+          <li>You&rsquo;re shopping for the cheapest person to run adverts.</li>
+          <li>You want a promise of an exact number of sales. We promise the work and the dates, because those are ours to keep.</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- RESULTS STRIP -->
-<section class="section-pad-sm">
-  <div class="container">
-    <div class="reveal text-center" style="max-width:600px;margin:0 auto;">
-      <span class="eyebrow center">Numbers That Matter</span>
-      <h2 class="mt-sm">Real businesses. <em>Real revenue.</em></h2>
+<!-- FAQ -->
+<section class="sec warm">
+  <div class="narrow">
+    <div class="head reveal">
+      <span class="kicker">Still not sure?</span>
+      <h2>What developers ask us <em>right before they book.</em></h2>
     </div>
-
-    <div class="results-strip reveal">
-      <div class="result-item">
-        <div class="result-big">2,000<em>+</em></div>
-        <div class="result-lbl">Realtors recruited for one Lagos developer</div>
-      </div>
-      <div class="result-item">
-        <div class="result-big">₦40M<em>+</em></div>
-        <div class="result-lbl">Duplex sale closed via our system</div>
-      </div>
-      <div class="result-item">
-        <div class="result-big">10<em>acres</em></div>
-        <div class="result-lbl">Of land sold through the realtor network</div>
-      </div>
-      <div class="result-item">
-        <div class="result-big">100s<em> of ₦M</em></div>
-        <div class="result-lbl">In sales for a Benin City developer</div>
-      </div>
+    <div class="faq-list reveal">
+      <details><summary>&ldquo;We&rsquo;ve paid an agency before and got nothing.&rdquo;</summary><p>Many developers have, and you&rsquo;re right to be careful. So we label every number we show you, you can check it in your own advert account, and we test small before you spend big.</p></details>
+      <details><summary>&ldquo;Will I get sales in the first month?&rdquo;</summary><p>Some of your old enquiries may move early. New buyers usually need time to ask, inspect and decide. Anyone who gives you an exact number today is guessing.</p></details>
+      <details><summary>&ldquo;We already have realtors.&rdquo;</summary><p>Good. We start with them. We find out who is active, give them better materials, and add new realtors beside them.</p></details>
+      <details><summary>&ldquo;How much should I spend on adverts?&rdquo;</summary><p>Developers we work with spend from &#8358;300,000 to &#8358;5 million or more a month, paid straight to Meta from their own ad account, separate from our fee. Around &#8358;300,000 to &#8358;1 million a month is a sensible start in one city. <a class="link-line" href="faq.html">Read the full budget guide</a></p></details>
+      <details><summary>&ldquo;Let me think about it.&rdquo;</summary><p>Please do. Just remember that every month the estate stays unsold, you&rsquo;re the one carrying it.</p></details>
     </div>
   </div>
 </section>
 
-<!-- WHO IT'S FOR -->
-<section class="section-pad section-warm">
-  <div class="container">
-    <div class="reveal" style="max-width:680px;">
-      <span class="eyebrow">Who We Serve</span>
-      <h2 class="mt-sm">We don't work with everyone. <em>By design.</em></h2>
-      <p class="lead mt-md">Our system is built for businesses where one sale matters — high-ticket, long-cycle, trust-driven. If that's you, we should talk.</p>
-    </div>
-
-    <div class="who-grid">
-      <div class="who-card reveal">
-        <div class="who-image who-rd">
-          <div class="who-image-mark">Real Estate</div>
-        </div>
-        <div class="who-body">
-          <h4>Real Estate Developers</h4>
-          <p>You sell land, homes, or off-plan units. You need buyers and you need a realtor army. We've done it. Multiple times.</p>
-          <a href="real-estate.html">See the partnership</a>
-        </div>
-      </div>
-
-      <div class="who-card reveal">
-        <div class="who-image who-consultants">
-          <div class="who-image-mark">Consultants</div>
-        </div>
-        <div class="who-body">
-          <h4>Consultants & Coaches</h4>
-          <p>You sell expertise. Premium services. You need a way to attract qualified clients without becoming a content creator.</p>
-          <a href="funnels.html">See the system</a>
-        </div>
-      </div>
-
-      <div class="who-card reveal">
-        <div class="who-image who-services">
-          <div class="who-image-mark">Service Businesses</div>
-        </div>
-        <div class="who-body">
-          <h4>Service Businesses</h4>
-          <p>Solar, healthcare, professional services, B2B. You need consistent inbound and a website that closes — not just displays.</p>
-          <a href="meta-ads.html">See the approach</a>
-        </div>
-      </div>
-    </div>
+<!-- CLOSE -->
+<section class="closing">
+  <div class="wrap reveal">
+    <span class="kicker">One last thing</span>
+    <h2>You built the estate. <em>Now let&rsquo;s sell every last plot.</em></h2>
+    <p>Take 30 minutes. Tell Emmanuel what has been happening, and hear exactly what he would fix first. If we&rsquo;re wrong about your estate, you&rsquo;ve lost 30 minutes. If we&rsquo;re right, you&rsquo;ll know what to fix before another month goes by.</p>
+    <a href="book.html" class="btn btn-gold btn-lg">Book my free strategy call <span class="btn-arrow">&rarr;</span></a>
+    <span class="cta-note">Takes 30 seconds. Free, 30 minutes, no pressure to say yes.</span>
+    <p class="ps"><b>P.S.</b> One day you&rsquo;ll drive into that estate again. We&rsquo;d like you to count more cars than empty gates.</p>
   </div>
 </section>
 
-<!-- FINAL CTA -->
-<section class="section-pad">
-  <div class="container">
-    <div class="cta-section reveal">
-      <span class="eyebrow center amber">Ready to talk?</span>
-      <h2 class="mt-sm">Let's see if we're <em>a fit.</em></h2>
-      <p>One short call. No pitch decks. We learn your business, you ask us anything. If it's a fit, we begin. If not, you walk away with insights worth more than most marketing courses sold in Nigeria.</p>
-      <a href="https://wa.me/2348064158087?text=Hi%20Emmanuel%2C%20I%20visited%20Swellbridge%20Digital%20and%20I%27d%20like%20to%20book%20a%20discovery%20call." class="btn btn-lg">Book a Discovery Call →</a>
-    </div>
-  </div>
-</section>
+</main>
 
-<!-- FOOTER -->
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <h3>Swellbridge<span style="color:var(--amber);">.</span></h3>
+        <h3>Swellbridge</h3>
         <p>A marketing agency in Benin City, Nigeria. We help real estate developers sell homes and land with realtor sales forces, Facebook and Instagram ads, and WhatsApp follow-up.</p>
       </div>
       <div>
-        <h4>Services</h4>
+        <h4>What we do</h4>
         <div class="footer-links">
-          <a href="real-estate.html">Real Estate</a>
-          <a href="meta-ads.html">Meta Ads</a>
-          <a href="funnels.html">Funnels</a>
-          <a href="web-design.html">Web Design</a>
+          <a href="real-estate.html">For developers</a>
+          <a href="meta-ads.html">Meta adverts</a>
+          <a href="funnels.html">Sales funnels</a>
+          <a href="web-design.html">Websites</a>
           <a href="automation.html">Automation</a>
         </div>
       </div>
@@ -959,19 +614,42 @@
       <div>
         <h4>Talk to us</h4>
         <div class="footer-links">
-          <a href="https://wa.me/2348064158087">WhatsApp</a>
-          <a href="mailto:hello@swellbridgedigital.com">Email</a>
-          <a href="contact.html">Book a call</a>
+          <a href="https://wa.me/2348064158087">WhatsApp 0806 415 8087</a>
+          <a href="mailto:hello@swellbridgedigital.com">hello@swellbridgedigital.com</a>
+          <a href="book.html">Book a strategy call</a>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
-      <div>© 2026 Swellbridge Digital · Founded by Emmanuel Uzoma Anofienem</div>
-      <div>Benin City, Nigeria · Clients across Nigeria</div>
+      <div>&copy; 2026 Swellbridge Digital &middot; Registered with the CAC &middot; Founded by Emmanuel Uzoma Anofienem</div>
+      <div>Benin City, Nigeria &middot; Clients across Nigeria and abroad</div>
     </div>
   </div>
 </footer>
 
-<script src="js/main.js"></script>
+<script src="js/main.js?v=7"></script>
+<script>
+(function () {
+  var fig = document.querySelector('.vsl');
+  if (!fig) return;
+  var v = fig.querySelector('video');
+  function play() {
+    fig.classList.add('playing');
+    v.controls = true;
+    v.muted = false;
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  fig.querySelector('.vsl-play').addEventListener('click', play);
+  document.querySelectorAll('[data-play]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      fig.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      play();
+    });
+  });
+})();
+
+</script>
 </body>
 </html>

@@ -83,6 +83,11 @@
   to = "/privacy.html"
   status = 200
 [[redirects]]
+  from = "/book"
+  to = "/book.html"
+  status = 200
+
+[[redirects]]
   from = "/faq"
   to = "/faq.html"
   status = 200
