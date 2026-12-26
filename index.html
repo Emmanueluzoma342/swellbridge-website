@@ -137,6 +137,11 @@
   text-transform: uppercase; color: var(--amber-deep); border: 1px solid rgba(212,162,76,0.55); padding: 0.4rem 0.7rem;
 }
 .ex-text { font-size: 1.05rem; }
+.exhibit.wide { grid-template-columns: 1fr; gap: 2.4rem; }
+.ex-wide-text { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: end; }
+.ex-wide-text .ex-what { margin-bottom: 0; }
+.ex-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ex-scroll img { min-width: 760px; }
 .ex-strip {
   border-top: 1px solid var(--line); padding: 2.4rem 0 0;
   display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap;
@@ -209,6 +214,7 @@
   .h-stall-grid, .h-beacons-head, .h-founder-grid, .h-cta-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .exhibit, .exhibit.flip { grid-template-columns: 1fr; gap: 2.4rem; }
   .exhibit.flip .ex-media { order: 0; }
+  .ex-wide-text { grid-template-columns: 1fr; gap: 1.4rem; }
   .portrait { max-width: 460px; }
 }
 @media (max-width: 760px) {
@@ -540,7 +546,7 @@
 
     <div class="exhibit reveal">
       <figure class="ex-media">
-        <img src="assets/proof/iyabode-facebook-comment.jpg" alt="Public Facebook comment from Iyabode Abiola of Natweng Realtors thanking Emmanuel after closing the deal" width="706" height="700" loading="lazy">
+        <img src="assets/proof/iyabode-facebook-comment-clean.jpg" alt="Public Facebook comment from Iyabode Abiola of Natweng Realtors thanking Emmanuel after closing the deal" width="706" height="700" loading="lazy">
       </figure>
       <div>
         <span class="ex-label">Exhibit A &middot; Public Facebook comment</span>
@@ -552,17 +558,21 @@
       </div>
     </div>
 
-    <div class="exhibit flip reveal">
-      <figure class="ex-media crop">
-        <img src="assets/proof/dev-campaigns-lifetime.jpg" alt="Meta Ads Manager for a developer client, campaign names hidden, showing results and cost per lead" width="1810" height="806" loading="lazy">
-      </figure>
-      <div>
-        <span class="ex-label">Exhibit B &middot; Live Meta Ads Manager</span>
-        <div class="ex-num">937</div>
-        <p class="ex-what">Buyers signed up for one developer&rsquo;s waterfront plots: 784 in Lagos and 153 abroad.</p>
-        <p class="ex-text">We ran two separate paths, because a buyer abroad and a buyer in Lagos need different proof before they act. Every Lagos campaign came in under the &#8358;2,000 target, the lowest at &#8358;362 per sign-up.</p>
-        <span class="ex-tag">Verified &middot; client name hidden at their request</span>
+    <div class="exhibit wide reveal">
+      <div class="ex-wide-text">
+        <div>
+          <span class="ex-label">Exhibit B &middot; Live Meta Ads Manager</span>
+          <div class="ex-num">937</div>
+          <p class="ex-what">Buyers signed up for one developer&rsquo;s waterfront plots: 784 in Lagos and 153 abroad.</p>
+        </div>
+        <div>
+          <p class="ex-text">We ran two separate paths, because a buyer abroad and a buyer in Lagos need different proof before they act. Every Lagos campaign came in under the &#8358;2,000 target, the lowest at &#8358;362 per sign-up.</p>
+          <span class="ex-tag">Verified &middot; client name hidden at their request</span>
+        </div>
       </div>
+      <figure class="ex-media ex-scroll">
+        <img src="assets/proof/dev-campaigns-results-crop.jpg" alt="Meta Ads Manager for a developer client showing results, reach and cost per lead for each campaign, with campaign names hidden" width="1322" height="430" loading="lazy">
+      </figure>
     </div>
 
     <div class="ex-strip reveal">
