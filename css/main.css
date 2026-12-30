@@ -510,3 +510,4 @@ section { position: relative; }
   .costs { grid-template-columns: 1fr; }
   .forecast { grid-template-columns: 1fr; }
 }
+.forecast-solo { grid-template-columns: 1fr; max-width: 52rem; }
